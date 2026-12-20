@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="BROWN AI VIDEO STUDIO — your private video creation workspace.">
+  <title>BROWN AI VIDEO STUDIO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Go to dashboard">
+      <span class="brand-mark">B</span>
+      <span><strong>BROWN AI</strong><small>VIDEO STUDIO</small></span>
+    </button>
+    <div class="top-actions">
+      <span class="local-pill"><i></i> Private workspace</span>
+      <button class="icon-btn" id="installBtn" hidden title="Install app">＋</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="create"><span>✦</span> Create video</button>
+      <button class="nav-item" data-view="characters"><span>♟</span> Character library</button>
+      <button class="nav-item" data-view="gallery"><span>▣</span> My videos</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      <div class="side-note">
+        <span class="status-dot"></span>
+        <div><b>Phase 1 workspace</b><small>Saved on this device</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="view-create">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Create something <em>real.</em></h1><p>Prepare a video brief, manage your characters and keep your projects in one place.</p></div>
+          <span class="version-tag">BUILD 01</span>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="panel editor-panel">
+            <div class="panel-heading"><div><span class="step">01</span><h2>Video brief</h2></div><span class="muted">Describe the scene</span></div>
+            <label class="field-label" for="prompt">What should happen in your video?</label>
+            <textarea id="prompt" rows="5" placeholder="Example: The Chihuahua sneaks toward a roast chicken while the Bulldog guards the kitchen. The Baby Bulldog watches and exposes the mission..."></textarea>
+            <div class="prompt-tools">
+              <button class="text-btn" id="enhanceBtn">✦ Structure my prompt</button>
+              <button class="text-btn" id="clearPromptBtn">Clear</button>
+            </div>
+
+            <div class="section-rule"></div>
+            <div class="panel-heading"><div><span class="step">02</span><h2>Reference media</h2></div><span class="muted">Optional</span></div>
+            <div class="upload-grid">
+              <label class="upload-card" for="imageInput"><span class="upload-icon">▧</span><b>Add reference image</b><small>Character or scene photo</small><input id="imageInput" type="file" accept="image/*"></label>
+              <label class="upload-card" for="videoInput"><span class="upload-icon">▶</span><b>Add reference video</b><small>Movement or action reference</small><input id="videoInput" type="file" accept="video/*"></label>
+            </div>
+            <div id="mediaList" class="media-list"></div>
+
+            <div class="section-rule"></div>
+            <div class="panel-heading"><div><span class="step">03</span><h2>Video settings</h2></div></div>
+            <div class="settings-grid">
+              <label><span class="field-label">Aspect ratio</span><select id="ratio"><option value="9:16">Vertical · 9:16</option><option value="16:9">Landscape · 16:9</option><option value="1:1">Square · 1:1</option></select></label>
+              <label><span class="field-label">Duration</span><select id="duration"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option></select></label>
+              <label><span class="field-label">Visual style</span><select id="style"><option>Hyper-realistic live action</option><option>Cinematic realism</option><option>Natural documentary</option><option>Stylized animation</option></select></label>
+              <label><span class="field-label">Audio</span><select id="audio"><option>No human voice</option><option>Ambient sound only</option><option>Sound effects and music</option><option>Voice and sound effects</option></select></label>
+            </div>
+            <div class="section-rule"></div>
+            <div class="panel-heading"><div><span class="step">04</span><h2>Characters</h2></div><button class="text-btn" data-go="characters">Manage characters ↗</button></div>
+            <div id="characterChecks" class="character-checks"></div>
+            <button class="primary-btn full" id="prepareBtn"><span>✦</span> Prepare generation request</button>
+            <p class="fine-print">This saves a real project brief on your device. Video rendering becomes available after a compatible AI model server is connected.</p>
+          </div>
+
+          <div class="right-column">
+            <div class="panel preview-panel">
+              <div class="panel-heading"><h2>Project preview</h2><span class="live-tag">LOCAL</span></div>
+              <div class="preview-stage"><div class="preview-orbit">✦</div><div class="preview-content"><div class="preview-symbol">▶</div><b>Your next scene starts here</b><small>Your brief and settings will appear in your project.</small></div></div>
+              <div class="preview-meta"><span>FORMAT <b id="previewRatio">9:16</b></span><span>LENGTH <b id="previewDuration">10 sec</b></span></div>
+            </div>
+            <div class="panel guidance-panel"><div class="tip-icon">✧</div><div><b>Action accuracy matters</b><p>Write actions in order: starting positions → action → reaction → payoff. Keep each character's movement physically clear.</p></div></div>
+            <div class="panel connection-panel"><div class="connection-head"><span class="status-dot amber"></span><b>AI engine not connected</b></div><p>Your studio is working locally. Connect a compatible model server in Settings to render actual videos.</p><button class="outline-btn" data-go="settings">Configure engine</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-characters">
+        <div class="page-heading"><div><div class="eyebrow">CAST MANAGEMENT</div><h1>Character <em>library.</em></h1><p>Keep your recurring characters and their visual descriptions consistent.</p></div></div>
+        <div class="panel">
+          <div class="panel-heading"><h2>Your characters</h2><button class="primary-btn small" id="addCharacterBtn">＋ Add character</button></div>
+          <div id="characterList" class="character-list"></div>
+        </div>
+        <div class="panel form-panel" id="characterForm" hidden>
+          <h2 id="characterFormTitle">Add a character</h2>
+          <div class="settings-grid">
+            <label><span class="field-label">Character name</span><input id="charName" placeholder="e.g. Chihuahua"></label>
+            <label><span class="field-label">Short identity</span><input id="charIdentity" placeholder="Small light-brown Chihuahua"></label>
+          </div>
+          <label class="field-label" for="charDetails">Appearance and continuity notes</label>
+          <textarea id="charDetails" rows="3" placeholder="Coat colour, body shape, distinctive markings, clothing..."></textarea>
+          <div class="button-row"><button class="primary-btn" id="saveCharacterBtn">Save character</button><button class="outline-btn" id="cancelCharacterBtn">Cancel</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-gallery">
+        <div class="page-heading"><div><div class="eyebrow">YOUR PROJECTS</div><h1>My <em>videos.</em></h1><p>Saved briefs and generated video files will be listed here.</p></div></div>
+        <div id="galleryList" class="gallery-list"></div>
+        <div class="empty-state" id="galleryEmpty"><div>▣</div><h2>No projects yet</h2><p>Prepare your first generation request in Create video.</p><button class="primary-btn" data-go="create">Create a project</button></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">ENGINE CONFIGURATION</div><h1>Studio <em>settings.</em></h1><p>Configure the connection to a model server when one is available.</p></div></div>
+        <div class="panel form-panel">
+          <div class="panel-heading"><h2>AI model server</h2><span class="muted">Advanced connection</span></div>
+          <div class="notice"><b>Important:</b> A model server must be running a compatible workflow API. A URL alone does not provide video generation. Do not enter passwords or secret API keys in this browser-only form.</div>
+          <label class="field-label" for="serverUrl">Server base URL</label>
+          <input id="serverUrl" type="url" placeholder="https://your-secure-model-server.example">
+          <label class="field-label" for="workflowPath">Workflow endpoint</label>
+          <input id="workflowPath" value="/prompt" placeholder="/prompt">
+          <label class="field-label" for="connectionMode">Connection type</label>
+          <select id="connectionMode"><option value="comfyui">ComfyUI-compatible API (planned adapter)</option><option value="custom">Custom backend (planned adapter)</option></select>
+          <div class="button-row"><button class="primary-btn" id="saveSettingsBtn">Save connection settings</button><button class="outline-btn" id="testConnectionBtn">Test server</button></div>
+          <p id="connectionMessage" class="fine-print">No server URL saved.</p>
+        </div>
+        <div class="panel form-panel">
+          <h2>Data and privacy</h2>
+          <p class="muted">Character descriptions, project briefs and settings are stored in this browser's local storage. Uploaded reference files are held in memory while this page is open and are not uploaded anywhere by this Phase 1 build.</p>
+          <button class="danger-btn" id="clearDataBtn">Delete local studio data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="projectDialog">
+    <div class="dialog-head"><h2>Generation request prepared</h2><button class="icon-btn" id="closeDialog">×</button></div>
+    <p class="muted">Your project brief has been saved on this device. This is not a rendered video.</p>
+    <pre id="projectJson"></pre>
+    <div class="button-row"><button class="primary-btn" id="downloadBriefBtn">Download project brief</button><button class="outline-btn" id="doneDialogBtn">Done</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
